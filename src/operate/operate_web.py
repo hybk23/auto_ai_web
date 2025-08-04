@@ -791,7 +791,7 @@ class WebController(Generic[Context]):
         if operation in ["click", "input", "select", "get_dropdown_options", "scroll"] and target:
         # 如果提供了目标，强制要求它存在
             if not self._ensure_target_exists(target):
-                return ActionResult(success=False, error=f"未找到目标对象: {target}")
+                return ActionResult(success=False, error=f"当前页面不存在目标：{target}")
 
         if operation == "click":
             params = ClickAction(target=target)
