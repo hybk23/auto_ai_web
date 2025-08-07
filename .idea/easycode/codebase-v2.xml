@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="com.obiscr.chatgpt.settings.EasyCodeState">
+    <option name="projectFiles" value="$PROJECT_DIR$/src/dom/dom_elem.py;F:/pycharm/auto_ai_web/src/dom/index.js;F:/pycharm/auto_ai_web/src/locator/example_action.py;F:/pycharm/auto_ai_web/src/locator/locate_clickable_icon.py;F:/pycharm/auto_ai_web/src/operate/operate_web.py;F:/pycharm/auto_ai_web/src/prompt/prompt_generate.py;F:/pycharm/auto_ai_web/src/config.py;F:/pycharm/auto_ai_web/src/gui_main.py;F:/pycharm/auto_ai_web/src/llm.py;F:/pycharm/auto_ai_web/src/main.py;F:/pycharm/auto_ai_web/src/Prompts.py;F:/pycharm/auto_ai_web/src/test_operate.py;F:/pycharm/auto_ai_web/src/tools.py;F:/pycharm/auto_ai_web/README.md" />
+  </component>
+</project>

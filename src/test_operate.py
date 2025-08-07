@@ -20,18 +20,14 @@ async def example_usage():
         page = await context.new_page()
         controller = WebController()
         controller.set_context(context)
-        result1 = await controller.operate("navigate", "https://www.wjx.cn/vm/PzznzMy.aspx")
+        result1 = await controller.operate("navigate", "file:///C:/Users/78190/Desktop/%E4%B8%8B%E6%8B%89%E6%A1%86%E9%80%89%E6%8B%A9%E9%A1%B5%E9%9D%A2.html")
         JS_PATH = Path(__file__).resolve().parent / "dom/index.js"
         state = await get_updated_state(page, JS_PATH)
         elements = get_related_elements(state.element_tree)
         print(f"找到 {len(elements)} 个相关元素")
         controller.update_dom_elements(elements)
         operations = [
-            "[操作：input，对象：2，内容：张三]",
-            "[操作：input，对象：4，内容：1999018391]",
-            "[操作：input，对象：6，内容：20]",
-            "[操作：click，对象：8，内容：]",
-            "[操作：scroll，对象：，内容：0.5]",
+            "[操作：select，对象：2，内容：1990年]",
             "[操作：wait，对象：，内容：10]"
         ]
         

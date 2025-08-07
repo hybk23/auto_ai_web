@@ -22,7 +22,7 @@ from playwright.async_api import async_playwright
 from llm import generate_opera, ui_analyzer, pic_analyzer
 from operate.operate_web import WebController, extract_json_from_response
 from dom.dom_elem import get_related_elements
-from prompt.prompt_generate import get_updated_state, format_browser_state_prompt
+from prompt.p_generate import get_updated_state, format_browser_state_prompt
 from Prompts import ui_analyzer_expert, task_analyzer, pic_analyzer_expert, pic_analyzer_expert_2
 from main import extract_operations, parse_agent_output  # 只用到这个，call_with_retry换成异步版
 from playwright.async_api import Browser, BrowserContext, Page
@@ -280,6 +280,7 @@ class MainWindow(QWidget):
                 # screenshot_base64 = base64.b64encode(screenshot).decode('utf-8')
                 JS_PATH = Path(__file__).resolve().parent / "dom/index.js"
                 state = await get_updated_state(current_page, JS_PATH)
+                message = format_browser_state_prompt(state)
                 screenshot = await current_page.screenshot(path=f"screenshot_{controller.current_page_index}_{num}.png")
                 num += 1
                 screenshot_base64_highlight = base64.b64encode(screenshot).decode('utf-8')
@@ -293,7 +294,7 @@ class MainWindow(QWidget):
                 # )
                 response = await async_call_with_retry(
                     pic_analyzer, 3, 2,
-                    input_task, screenshot_base64_highlight, pic_analyzer_expert, chat_history
+                    input_task, screenshot_base64_highlight, message, pic_analyzer_expert, chat_history
                 )
                 #print("2222222\n")
                 if response.startswith("函数") or response.startswith("API错误") or response.startswith("调用API失败"):
@@ -305,8 +306,10 @@ class MainWindow(QWidget):
                 thought, task, operations = parse_agent_output(response)
                 elements = get_related_elements(state.element_tree)
                 controller.update_dom_elements(elements)
+                chat_history.append({"role": "assistant", "content": f"{thought}"})
                 #operations += ["[操作：scroll，对象：，内容：200]"]  # 每次结束滚动
                 result_logs = []
+                done = False
                 if operations:
                     for op in operations:
                         result = await controller.execute_from_string(op)
@@ -316,13 +319,16 @@ class MainWindow(QWidget):
                         result_logs.append(f"操作的任务: {task}")
                         #result_logs.append(f"历史任务: {chat_history[-1]}")
                         # ✅ 如果是滚动操作，等待更长时间让页面稳定
+                        if result.is_done:
+                            done = True
                 else:
                     result_logs.append("没有提取到有效的操作列表")
                     break
 
                 self.add_chat_card(thought, "\n".join(result_logs))
                 # chat_history.append({"role": "user", "content": task})
-
+                if done:
+                    break
 
             await context.close()
             await browser.close()

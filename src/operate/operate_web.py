@@ -793,6 +793,9 @@ class WebController(Generic[Context]):
             if not self._ensure_target_exists(target):
                 return ActionResult(success=False, error=f"当前页面不存在目标：{target}")
 
+        if operation == "done":
+            return ActionResult(success=True, message="操作完成", is_done=True)
+
         if operation == "click":
             params = ClickAction(target=target)
             return await self.registry.execute_action("click_element", params)

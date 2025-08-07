@@ -64,6 +64,7 @@ def generate_opera(
 def pic_analyzer(
         prompt: str,
         image_base64: list = None,
+        message: str = None,
         system_message: str = None,
         history: list = None,
         max_tokens: int = 2048
@@ -83,7 +84,7 @@ def pic_analyzer(
                 history_text += f"\n- 已完成操作：{h['content']}"
     
     if system_message:
-        system_message = system_message.replace("{history_text}", history_text).replace("{user_task}", prompt)
+        system_message = system_message.replace("{history_text}", history_text).replace("{user_task}", prompt).replace("{message}", message)
 
     messages = []
     if system_message:
