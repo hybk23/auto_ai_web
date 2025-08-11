@@ -1,6 +1,6 @@
 import json
 import requests
-from config import OPENROUTER_API_KEY, OPENROUTER_API_URL, QWEN_MODEL
+from config import OPENROUTER_API_KEY, OPENROUTER_API_URL, QWEN_MODEL, OPENAI_MODEL
 
 def generate_opera(
     task: str,
