@@ -275,9 +275,6 @@ class MainWindow(QWidget):
                     # 继续执行，不中断流程'''
 
                 # ✅ 基于当前活跃页面截图和获取状态
-                # screenshot = await current_page.screenshot(path=f"screenshot_{controller.current_page_index}_{num0}.png")
-                # num0 += 1
-                # screenshot_base64 = base64.b64encode(screenshot).decode('utf-8')
                 JS_PATH = Path(__file__).resolve().parent / "dom/index.js"
                 state = await get_updated_state(current_page, JS_PATH)
                 message = format_browser_state_prompt(state)
